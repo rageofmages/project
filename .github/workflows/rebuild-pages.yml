@@ -10,7 +10,5 @@ on:
 jobs:
   dispatch:
     uses: rageofmages/website/.github/workflows/dispatch-pages.yml@master
-    with:
-      targets: '["allods-gg", "rageofmages-gg"]'
     secrets:
       dispatch_token: ${{ secrets.PAGES_DISPATCH_TOKEN }}
