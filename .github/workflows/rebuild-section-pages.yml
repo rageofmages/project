@@ -1,0 +1,16 @@
+name: Rebuild section Pages after homepage changes
+
+on:
+  push:
+    branches: [master]
+    paths:
+    - index.en.rst
+    - index.ru.rst
+
+jobs:
+  dispatch:
+    uses: rageofmages/website/.github/workflows/dispatch-pages.yml@master
+    with:
+      subdomains_only: true
+    secrets:
+      dispatch_token: ${{ secrets.PAGES_DISPATCH_TOKEN }}
